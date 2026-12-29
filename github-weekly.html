@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 榜单 · 周榜 TOP20 / 月榜·筛选版 / 总星·筛选版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070b14;color:#e8eef7;font-family:"Microsoft YaHei",system-ui,sans-serif}
+.hero{padding:56px 6vw 34px;background:radial-gradient(900px 420px at 15% -10%,#1d4ed866,transparent),radial-gradient(700px 380px at 90% 0,#0ea5e955,transparent),linear-gradient(180deg,#0b1220,#070b14)}
+.hero .kicker{color:#38bdf8;letter-spacing:.35em;font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,64px);margin:10px 0 8px;line-height:1.05}
+.hero h1 em{font-style:normal;color:#38bdf8}
+.hero p{color:#9fb2c8;max-width:820px;line-height:1.7;margin:6px 0}
+main{padding:10px 6vw 60px;display:grid;gap:16px;max-width:1240px;margin:0 auto}
+.card{display:flex;gap:20px;align-items:center;background:linear-gradient(120deg,#101a2c,#0b1220);border:1px solid #1e2c44;border-radius:18px;padding:20px 24px}
+.card.rel{border-left:4px solid #38bdf8}.card.weak{border-left:4px solid #64748b}.card.no{opacity:.72;border-left:4px solid #334155}
+.rank{font-size:44px;font-weight:800;color:#38bdf8;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.card.no .rank,.card.weak .rank{color:#64748b}
+.avatar{width:72px;height:72px;border-radius:16px;background:#1e2c44;object-fit:cover;flex:none}
+.body{flex:1;min-width:0}h2{margin:0 0 6px;font-size:21px;word-break:break-all}
+h2 a{color:#fff;text-decoration:none}h2 a:hover{color:#38bdf8}
+.desc{margin:0 0 8px;color:#c7d3e4;line-height:1.6}
+.note{margin:0;color:#8fa3bb;font-size:14px;line-height:1.6}
+.use{margin-top:10px;background:#f59e0b18;border:1px solid #f59e0b66;border-radius:12px;padding:9px 13px;color:#fde68a;font-size:14px;line-height:1.6}.usebadge{background:#f59e0b;color:#1a1205;font-weight:800;border-radius:999px;padding:1px 10px;margin-right:9px;font-size:12px;white-space:nowrap}
+.tag{display:inline-block;background:#0ea5e922;color:#7dd3fc;border:1px solid #0ea5e955;border-radius:999px;padding:1px 10px;margin-right:8px;font-size:12px;white-space:nowrap}
+.card.no .tag{background:#33415533;color:#94a3b8;border-color:#334155}
+.stats{text-align:right;flex:none}
+.gain{font-size:30px;font-weight:800;color:#fbbf24;font-variant-numeric:tabular-nums}
+.gain.dim{font-size:18px;color:#94a3b8}
+.gain span,.total span{display:block;font-size:12px;color:#7c8ea6;font-weight:400;margin-top:2px}
+.total{margin-top:10px;font-size:19px;color:#e2e8f0;font-variant-numeric:tabular-nums}
+footer{padding:0 6vw 50px;color:#64748b;font-size:13px;line-height:1.8;max-width:1240px;margin:0 auto}
+@media(max-width:720px){.card{flex-wrap:wrap;padding:16px}.rank{font-size:32px;min-width:48px}.avatar{width:52px;height:52px}.stats{width:100%;display:flex;gap:28px;text-align:left}.total{margin-top:0}}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;padding:18px 6vw 4px;max-width:1240px;margin:0 auto}.tabbtn{background:#101a2c;color:#9fb2c8;border:1px solid #1e2c44;border-radius:999px;padding:10px 22px;font-size:16px;cursor:pointer;font-family:inherit}.tabbtn.active{background:#0ea5e9;color:#fff;border-color:#0ea5e9;font-weight:700}.tabpane{display:none}.tabpane.active{display:grid}.paneintro{color:#9fb2c8;line-height:1.7;margin:4px 0 2px}.favbtn{flex:none;align-self:flex-start;background:#101a2c;border:1px solid #2b3f5f;color:#9fb2c8;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:14px;white-space:nowrap}.favbtn.on{background:#f59e0b;border-color:#f59e0b;color:#1a1205;font-weight:700}.favempty{color:#8fa3bb;line-height:1.8;padding:30px 6px}.favbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0}.favbar button{background:#0ea5e9;color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit;font-size:14px}</style></head><body>
+<header class="hero">
+<div class="kicker">GITHUB TRENDING · WEEKLY</div>
+<h1>GitHub 榜单 <em>三页签</em></h1>
+<p><strong>2026-12-29 本期</strong> · 数据来源：GitHub Trending 周榜（github.com/trending?since=weekly，2026-12-29 上午抓取）交叉核对同源快照。官方周榜本期只列 17 个项目，第 18–20 名为榜外补位（近 7 日涨星最快且未上榜者），其本周涨星未核实，已在卡片标注。重复上榜照常保留，不去重。</p>
+<p>蓝色边 = 相关；灰色 = 弱相关或无关；<strong style="color:#fbbf24">橙色「你能用」</strong> = 按你的机器、基础和预算真正适合现在上手，并附一句话用法；没有标签就是不适合现在用，不勉强。</p>
+</header>
+<nav class="tabs"><button class="tabbtn active" data-tab="weekly">周榜 TOP 20</button><button class="tabbtn" data-tab="monthly">月榜 · 筛选版</button><button class="tabbtn" data-tab="alltime">总星 · 筛选版</button><button class="tabbtn" data-tab="favs">★ 我的收藏 (<span id="favcount">0</span>)</button></nav><main class="tabpane active" id="tab-weekly">
+<article class="card rel">
+  <div class="rank">01</div>
+  <img class="avatar" src="https://github.com/Thysrael.png?size=160" alt="Thysrael" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/Thysrael/Horizon" target="_blank" rel="noopener">Thysrael/Horizon</a></h2>
+    <p class="desc">自建 AI 新闻雷达（Python 程序，MIT）：从 RSS、Hacker News、GitHub 等多源抓资讯，按你定的规则打分去重，生成中英文每日简报，可推微信/飞书/邮件。</p><p class="note">相关 · 云服务器/AI：能部署在你的云服务器上定时跑，规则自己定。但要自备模型 API Key 自己付费，境外源没梯子抓取打折——等于花钱复制一份你已有的热点推送。</p>
+  </div>
+  <div class="stats"><div class="gain">+6,163<span>本周新增 ★</span></div><div class="total">★ 22,675<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">02</div>
+  <img class="avatar" src="https://github.com/google.png?size=160" alt="google" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/google/GNM" target="_blank" rel="noopener">google/GNM</a></h2>
+    <p class="desc">谷歌参数化 3D 人体模型生态（开发者库，Apache-2.0）：用一组参数捏出不同人头（皮肤/眼球/牙齿可控），含照片拟合工具，全身模型预览中。</p><p class="note">相关 · 建模：以后做数字人讲解员/虚拟巡检员的底层原料。Python 库非成品，Windows 装依赖折腾，第 3 课前用不上，只懂概念。</p>
+  </div>
+  <div class="stats"><div class="gain">+5,340<span>本周新增 ★</span></div><div class="total">★ 11,049<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">03</div>
+  <img class="avatar" src="https://github.com/kalil0321.png?size=160" alt="kalil0321" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/kalil0321/reverse-api-engineer" target="_blank" rel="noopener">kalil0321/reverse-api-engineer</a></h2>
+    <p class="desc">网站逆向 API 工具（本地程序+Agent 技能，MIT）：你或 AI 逛一个没接口的网站，它读页面背后的请求，生成带类型的 API 客户端并验证能调通，支持 Codex。</p><p class="note">相关 · 数据接入：“网页背后有接口”是大屏真数据的关键概念。但抓包含登录 cookie/令牌，抓别人网站可能违条款，客户项目不能这么干；等第 5 课用有权数据源学。</p>
+  </div>
+  <div class="stats"><div class="gain">+7,825<span>本周新增 ★</span></div><div class="total">★ 14,707<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">04</div>
+  <img class="avatar" src="https://github.com/Leonxlnx.png?size=160" alt="Leonxlnx" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a></h2>
+    <p class="desc">动效导演技能包（装进 Codex 用，MIT）：给一份 brief，Codex 写脚本、做动画、配音乐、检查导出，成片+可改源代码，默认 1080p60。</p><p class="note">相关 · UI 动效：大屏投标/汇报演示片正对口，文字动效与转场思路反哺第一眼冲击感。本地渲染需 Python 3.10+ 与 FFmpeg，你的机器跑得动；耗自己的 Codex 额度，素材音乐商用逐首核授权；不是 Unity 内的东西。</p><div class="use"><span class="usebadge">你能用</span>装进 Codex，先拿 20 秒小片练手：给房间大屏做一支功能介绍片。</div>
+  </div>
+  <div class="stats"><div class="gain">+6,968<span>本周新增 ★</span></div><div class="total">★ 15,208<span>总 Star</span></div></div>
+</article>
+<article class="card weak">
+  <div class="rank">05</div>
+  <img class="avatar" src="https://github.com/deepseek-ai.png?size=160" alt="deepseek-ai" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/deepseek-ai/3FS" target="_blank" rel="noopener">deepseek-ai/3FS</a></h2>
+    <p class="desc">DeepSeek 分布式文件系统（基础设施软件，MIT）：用海量 SSD+RDMA 网络给 AI 训练/推理供共享存储，强一致性。</p><p class="note">弱相关 · 云服务器：云端存储概念参照，面向数据中心集群，个人服务器部署用不上。</p>
+  </div>
+  <div class="stats"><div class="gain">+1,672<span>本周新增 ★</span></div><div class="total">★ 13,050<span>总 Star</span></div></div>
+</article>
+<article class="card no">
+  <div class="rank">06</div>
+  <img class="avatar" src="https://github.com/openhackai.png?size=160" alt="openhackai" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener">openhackai/OpenHack</a></h2>
+    <p class="desc">开源 AI 渗透测试工具（AGPL-3.0）：让 AI 自动做网络安全渗透测试。</p><p class="note">无关：网络攻防方向，与大屏交付无关。</p>
+  </div>
+  <div class="stats"><div class="gain">+2,828<span>本周新增 ★</span></div><div class="total">★ 6,484<span>总 Star</span></div></div>
+</article>
+<article class="card weak">
+  <div class="rank">07</div>
+  <img class="avatar" src="https://github.com/fastrepl.png?size=160" alt="fastrepl" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">fastrepl/anarlog</a></h2>
+    <p class="desc">本地优先 AI 会议笔记（桌面成品应用，MIT）：不用机器人进会，本地录音转写，数据存本地 SQLite，自备模型 Key。</p><p class="note">弱相关 · AI 应用：本地数据+自备 Key 的形态可参考；会议笔记本身与大屏无关，且要自备 Key。</p>
+  </div>
+  <div class="stats"><div class="gain">+2,923<span>本周新增 ★</span></div><div class="total">★ 15,166<span>总 Star</span></div></div>
+</article>
+<article class="card no">
+  <div class="rank">08</div>
+  <img class="avatar" src="https://github.com/HKUDS.png?size=160" alt="HKUDS" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/HKUDS/Vibe-Trading" target="_blank" rel="noopener">HKUDS/Vibe-Trading</a></h2>
+    <p class="desc">个人 AI 交易代理（Python 程序，MIT）：让 AI 做行情分析与交易决策。</p><p class="note">无关：金融交易方向，与你的工作无关。</p>
+  </div>
+  <div class="stats"><div class="gain">+3,228<span>本周新增 ★</span></div><div class="total">★ 44,622<span>总 Star</span></div></div>
+</article>
+<article class="card weak">
+  <div class="rank">09</div>
+  <img class="avatar" src="https://github.com/hacksider.png?size=160" alt="hacksider" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/hacksider/Deep-Live-Cam" target="_blank" rel="noopener">hacksider/Deep-Live-Cam</a></h2>
+    <p class="desc">实时换脸工具（Python 程序，AGPL-3.0）：单张照片即可实时换脸、做视频 deepfake。</p><p class="note">弱相关 · 视觉：数字人视觉技术一瞥；deepfake 合规与肖像权风险高，交付别碰。</p>
+  </div>
+  <div class="stats"><div class="gain">+2,978<span>本周新增 ★</span></div><div class="total">★ 102,970<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">10</div>
+  <img class="avatar" src="https://github.com/mlflow.png?size=160" alt="mlflow" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/mlflow/mlflow" target="_blank" rel="noopener">mlflow/mlflow</a></h2>
+    <p class="desc">开源 AI 工程平台（Python 平台，Apache-2.0）：调试、评估、监控 LLM/Agent 应用，管成本与模型访问权限。</p><p class="note">相关 · AI 应用/云：以后大屏接 AI 问答、要监控调用成本与回答质量时是现成参照；现在没 AI 模块，先不用装。</p>
+  </div>
+  <div class="stats"><div class="gain">+1,426<span>本周新增 ★</span></div><div class="total">★ 30,764<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">11</div>
+  <img class="avatar" src="https://github.com/0x0funky.png?size=160" alt="0x0funky" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">0x0funky/agent-sprite-forge</a></h2>
+    <p class="desc">素材生成技能包（装进 Codex 用）：一句话生成 2D 角色、动作、地图乃至浏览器小游戏素材，不需额外 API Key，用现有 AI 订阅。</p><p class="note">相关 · UI/素材生成：生成图标、设备小图、装饰素材的思路可直接借到大屏素材生产；产出是 2D 素材，工业风需在提示词里限定。</p><div class="use"><span class="usebadge">你能用</span>装进 Codex，让它按工业风生成一套设备图标/装饰素材试试产出质量。</div>
+  </div>
+  <div class="stats"><div class="gain">+3,153<span>本周新增 ★</span></div><div class="total">★ 10,810<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">12</div>
+  <img class="avatar" src="https://github.com/Jakubantalik.png?size=160" alt="Jakubantalik" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/Jakubantalik/transitions.dev" target="_blank" rel="noopener">Jakubantalik/transitions.dev</a></h2>
+    <p class="desc">UI 转场动效库+技能（CSS/React 代码+Codex 技能）：66 个精制转场（51 个免费、15 个 Pro），附动效规则与减动效保护，npx 一条命令装技能。</p><p class="note">相关 · UI 动效：网页大屏的卡片切换、数字跳动、页面转场可直接借用现成代码；Unity 里不能直用，需原生复刻。</p><div class="use"><span class="usebadge">你能用</span>装技能后让 Codex 给房间大屏加卡片入场与数字变化转场，免费的 51 个够用。</div>
+  </div>
+  <div class="stats"><div class="gain">+1,405<span>本周新增 ★</span></div><div class="total">★ 8,580<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">13</div>
+  <img class="avatar" src="https://github.com/nextlevelbuilder.png?size=160" alt="nextlevelbuilder" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a></h2>
+    <p class="desc">UI/UX 设计智能技能包（装进 Codex 用）：内置配色、字体、布局与风格规则库，生成界面前先按规则出设计系统，治 AI 界面千篇一律。</p><p class="note">相关 · UI 设计：正对你的审美痛点——大屏第一眼效果差多半是没设计规则。它是规则库不是生成器，效果仍取决于模型执行。</p><div class="use"><span class="usebadge">你能用</span>你已有打包版：装进 Codex 后做大屏前先让它按技能出配色与布局方案再动手。</div>
+  </div>
+  <div class="stats"><div class="gain">+8,272<span>本周新增 ★</span></div><div class="total">★ 174,830<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">14</div>
+  <img class="avatar" src="https://github.com/sickn33.png?size=160" alt="sickn33" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">sickn33/agentic-awesome-skills</a></h2>
+    <p class="desc">Agent 技能大超市（技能集合，代码 MIT）：4,000+ 现成技能，Codex 可装，新版能让 AI 在本地目录挑技能并先给安装计划。</p><p class="note">相关 · AI 编程：找大屏/动效/3D 技能的货源。数量大质量参差，第三方技能可能带脚本，整库盲装等于把陌生人指令塞给 Codex。</p><div class="use"><span class="usebadge">你能用</span>只当货源浏览：挑中单个先发我筛过再装，不整库装。</div>
+  </div>
+  <div class="stats"><div class="gain">+2,473<span>本周新增 ★</span></div><div class="total">★ 55,750<span>总 Star</span></div></div>
+</article>
+<article class="card weak">
+  <div class="rank">15</div>
+  <img class="avatar" src="https://github.com/NVIDIA.png?size=160" alt="NVIDIA" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">NVIDIA/garak</a></h2>
+    <p class="desc">大模型漏洞扫描器（Python 工具，Apache-2.0）：190+ 探针测幻觉、数据泄漏、提示注入、越狱等弱点，类似给 AI 做 nmap 扫描。</p><p class="note">弱相关 · AI 安全：大屏 AI 助手上线前的安全检查概念；现在没 AI 模块，用不上。</p>
+  </div>
+  <div class="stats"><div class="gain">+2,314<span>本周新增 ★</span></div><div class="total">★ 13,643<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">16</div>
+  <img class="avatar" src="https://github.com/Gamer92000.png?size=160" alt="Gamer92000" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/Gamer92000/echo-dot-assist" target="_blank" rel="noopener">Gamer92000/echo-dot-assist</a></h2>
+    <p class="desc">旧 Echo 改造方案（固件/守护进程）：把 Amazon Echo 改成本地 Home Assistant 语音卫星，走 ESPHome，不连亚马逊云。</p><p class="note">相关 · 软硬件连接：ESPHome/Home Assistant 本地链路与你的 ESP32 房间孪生同源，语音控制房间是现成参照。但作者明示未经审计、解锁刷机可能变砖，你也没 Echo 设备，只懂概念。</p>
+  </div>
+  <div class="stats"><div class="gain">+1,556<span>本周新增 ★</span></div><div class="total">★ 4,395<span>总 Star</span></div></div>
+</article>
+<article class="card weak">
+  <div class="rank">17</div>
+  <img class="avatar" src="https://github.com/Ray-lea.png?size=160" alt="Ray-lea" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener">Ray-lea/Argus</a></h2>
+    <p class="desc">Windows 任务管理器（桌面成品应用，Rust 构建，AGPL-3.0）：进程/资源监控，30 天历史，含硬件传感器读数与端口检查。</p><p class="note">弱相关 · 工具：装机维护、看传感器与端口可用；安装包未做代码签名，你此前未决定试不试，不勉强。</p>
+  </div>
+  <div class="stats"><div class="gain">+10,904<span>本周新增 ★</span></div><div class="total">★ 41,866<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">18</div>
+  <img class="avatar" src="https://github.com/stablyai.png?size=160" alt="stablyai" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">stablyai/orca</a></h2>
+    <p class="desc">多 Agent 并行调度台（桌面成品应用，MIT，支持 Windows）：用自己的订阅并行跑一队编程 Agent（Codex/Claude Code 等），统一看进度。</p><p class="note">相关 · AI 编程：多 Agent 并行干活的形态；但调度复杂度高、额度消耗翻倍，零基础阶段先把单个 Codex 用熟。榜外补位，本周涨星未核实。</p>
+  </div>
+  <div class="stats"><div class="gain dim">本周涨星<span>未核实 · 榜外补位</span></div><div class="total">★ 220,122<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">19</div>
+  <img class="avatar" src="https://github.com/ccch1mneyyy.png?size=160" alt="ccch1mneyyy" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">ccch1mneyyy/dsh-Go</a></h2>
+    <p class="desc">手机遥控 Agent 客户端（多端成品应用，含 Android）：把 DeepSeek Harness 与多种编程 Agent 装进口袋，手机上看进度、发指令。</p><p class="note">相关 · AI 编程：手机遥控电脑上 Codex 的形态对你有用；但需在电脑端配对部署、走网络连接，安全与稳定性未核实。榜外补位，本周涨星未核实。</p>
+  </div>
+  <div class="stats"><div class="gain dim">本周涨星<span>未核实 · 榜外补位</span></div><div class="total">★ 83,425<span>总 Star</span></div></div>
+</article>
+<article class="card rel">
+  <div class="rank">20</div>
+  <img class="avatar" src="https://github.com/pingdotgg.png?size=160" alt="pingdotgg" loading="lazy" onerror="this.style.display='none'">
+  <div class="body">
+    <h2><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">pingdotgg/t3code</a></h2>
+    <p class="desc">编程 Agent 控制面（桌面/手机/Web 成品应用）：Agent 在你的机器上跑，你从任意电脑或手机统一指挥 Codex/Claude Code，含命令审批。</p><p class="note">相关 · AI 编程：远程指挥 AI 编程的入口，手机审批命令是亮点；同样需配对部署与账号，成熟度待观察。榜外补位，本周涨星未核实。</p>
+  </div>
+  <div class="stats"><div class="gain dim">本周涨星<span>未核实 · 榜外补位</span></div><div class="total">★ 115,608<span>总 Star</span></div></div>
+</article></main>
+<main class="tabpane" id="tab-monthly"><p class="paneintro"><strong>月榜 · 筛选版（2026-12-29）</strong>：从 2026 年 12 月涨星最多的 100 个项目池子里（GitTrend 月度统计，2026-12-29 快照；非 GitHub 官方 Trending 原序），按与你的相关性筛出 18 条，筛掉 82 条无关/用不上的。排名数字是池内名次。橙色「你能用」= 适合现在上手。</p>
+<article class="card rel"><div class="rank">04</div><img class="avatar" src="https://github.com/wrong-nebula.png?size=160" alt="wrong-nebula" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">wrong-nebula/sculta</a></h2><p class="desc">AI 建模引擎（Rust 程序/CLI+MCP，MIT）：不装 953MB 的 Blender，让 Agent 用代码做 B-rep 三维建模，号称 1.2MB。</p><p class="note">相关·建模：设备模型快速打样的新路线，概念对口；但开发者工具、生态新，导出进 Unity 的链路未核实，先观察。</p></div><div class="stats"><div class="gain">+40,458<span>本月新增 ★</span></div><div class="total">★ 40,970<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">10</div><img class="avatar" src="https://github.com/Koimsurai.png?size=160" alt="Koimsurai" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener">Koimsurai/Arke</a></h2><p class="desc">Windows 文件管理器（桌面成品应用，AGPL-3.0）：主打打开大文件夹不卡、响应快。</p><p class="note">相关·办公：素材/模型文件多时可能提速；新项目成熟度与签名未核实，不急着换系统默认。</p></div><div class="stats"><div class="gain">+26,359<span>本月新增 ★</span></div><div class="total">★ 29,630<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">15</div><img class="avatar" src="https://github.com/heygen-com.png?size=160" alt="heygen-com" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">heygen-com/hyperframes</a></h2><p class="desc">AI 视频编辑器（开源程序，Apache-2.0）：用代码/Agent 编辑素材做视频。</p><p class="note">相关·UI动效：大屏演示片、汇报视频的另一条路线；与 cinetic 重叠，先用熟一个。</p></div><div class="stats"><div class="gain">+21,622<span>本月新增 ★</span></div><div class="total">★ 115,403<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">20</div><img class="avatar" src="https://github.com/nextlevelbuilder.png?size=160" alt="nextlevelbuilder" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a></h2><p class="desc">UI/UX 设计智能技能包（装进 Codex，MIT）：配色、字体、布局、风格规则库，生成前先出设计系统。</p><p class="note">相关·UI设计：正对第一眼美感痛点；规则库不是生成器，效果看模型执行。</p><div class="use"><span class="usebadge">你能用</span>你已有打包版：做大屏前先让 Codex 按它出配色与布局方案。</div></div><div class="stats"><div class="gain">+17,504<span>本月新增 ★</span></div><div class="total">★ 174,465<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">21</div><img class="avatar" src="https://github.com/VoltAgent.png?size=160" alt="VoltAgent" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a></h2><p class="desc">设计参考库（DESIGN.md 集合，MIT）：拆解知名品牌的设计系统，丢一份进项目让 AI 照着风格做。</p><p class="note">相关·UI设计：现成的审美参照系，挑工业/科技风品牌当大屏风格锚点；注意只借风格不抄商标素材。</p><div class="use"><span class="usebadge">你能用</span>挑一份科技风 DESIGN.md 放进大屏项目，让 Codex 照着它的配色间距做。</div></div><div class="stats"><div class="gain">+17,287<span>本月新增 ★</span></div><div class="total">★ 147,774<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">24</div><img class="avatar" src="https://github.com/magnitudedev.png?size=160" alt="magnitudedev" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/magnitudedev/magnitude" target="_blank" rel="noopener">magnitudedev/magnitude</a></h2><p class="desc">本地推理引擎（Rust 程序，Apache-2.0）：把大模型摊到显卡/内存/硬盘上，在已有电脑跑。</p><p class="note">相关·本地模型：你 32GB 内存+4060 的本地部署候选路线；模型文件几十 GB、速度未实测，第 5 课前后评估。</p></div><div class="stats"><div class="gain">+16,357<span>本月新增 ★</span></div><div class="total">★ 25,857<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">33</div><img class="avatar" src="https://github.com/Leonxlnx.png?size=160" alt="Leonxlnx" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Leonxlnx/cinetic</a></h2><p class="desc">动效导演技能包（装进 Codex，MIT）：brief 进、成片+源代码出，默认 1080p60。</p><p class="note">相关·UI动效：投标/汇报演示片正对口；耗自己 Codex 额度，素材音乐商用逐首核授权。</p><div class="use"><span class="usebadge">你能用</span>装进 Codex，先拿 20 秒小片练手。</div></div><div class="stats"><div class="gain">+12,930<span>本月新增 ★</span></div><div class="total">★ 14,970<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">34</div><img class="avatar" src="https://github.com/tt-a1i.png?size=160" alt="tt-a1i" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/tt-a1i/archify" target="_blank" rel="noopener">tt-a1i/archify</a></h2><p class="desc">图表生成技能（Agent 技能，Apache-2.0）：把想法/方案/代码变成可交互的架构/流程图。</p><p class="note">相关·办公/UI：方案汇报里画系统架构图、数据链路图省时；产出是图不是大屏本体。</p><div class="use"><span class="usebadge">你能用</span>让 Codex 用它把房间孪生的数据链路画成一张架构图试试。</div></div><div class="stats"><div class="gain">+12,868<span>本月新增 ★</span></div><div class="total">★ 114,947<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">36</div><img class="avatar" src="https://github.com/pbakaus.png?size=160" alt="pbakaus" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">pbakaus/impeccable</a></h2><p class="desc">设计词汇技能（装进 Agent，Apache-2.0）：给 AI 一套设计语言，用 polish/bolder 等指令打磨界面。</p><p class="note">相关·UI设计：事后挑刺打磨型，与 ui-ux-pro-max 的事前规则互补；别同时装一堆同类技能打架。</p></div><div class="stats"><div class="gain">+12,099<span>本月新增 ★</span></div><div class="total">★ 132,029<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">37</div><img class="avatar" src="https://github.com/jonathanmuller.png?size=160" alt="jonathanmuller" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/jonathanmuller/NoModem" target="_blank" rel="noopener">jonathanmuller/NoModem</a></h2><p class="desc">ESP32-S3 蜂窝方案（固件，AGPL-3.0）：5 美元 ESP32-S3 实现 LTE，不用调制解调芯片和 SIM 卡。</p><p class="note">相关·软硬件：传感器无 Wi-Fi 场景的联网新思路；实验性强、国内频段/合规未核实，只懂概念。</p></div><div class="stats"><div class="gain">+12,091<span>本月新增 ★</span></div><div class="total">★ 12,091<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">44</div><img class="avatar" src="https://github.com/ersinkoc.png?size=160" alt="ersinkoc" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener">ersinkoc/phonebox</a></h2><p class="desc">旧手机变控制面板（本地程序，MIT）：点一下旧手机就能控制电脑，不走云。</p><p class="note">相关·生活/软硬件：旧安卓机当房间孪生的床头控制屏有想象空间；部署与安全未核实。</p></div><div class="stats"><div class="gain">+10,834<span>本月新增 ★</span></div><div class="total">★ 20,333<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">48</div><img class="avatar" src="https://github.com/Leonxlnx.png?size=160" alt="Leonxlnx" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">Leonxlnx/taste-skill</a></h2><p class="desc">审美技能包（装进 Agent，许可证未核实）：治 AI 界面千篇一律，给艺术指导与参考图流程。</p><p class="note">相关·UI设计：与 cinetic 同作者，方向对口；同类技能已够多，先筛后装。</p></div><div class="stats"><div class="gain">+10,618<span>本月新增 ★</span></div><div class="total">★ 134,361<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">58</div><img class="avatar" src="https://github.com/Nutlope.png?size=160" alt="Nutlope" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/Nutlope/hallmark" target="_blank" rel="noopener">Nutlope/hallmark</a></h2><p class="desc">反 AI 味设计技能（装进 Codex，MIT）：专治生成界面一眼 AI 的毛病。</p><p class="note">相关·UI设计：正对你的审美标准；与 ui-ux-pro-max 二选一或分工，别叠满。</p><div class="use"><span class="usebadge">你能用</span>装进 Codex，生成大屏后让它按 hallmark 自查一遍 AI 味。</div></div><div class="stats"><div class="gain">+9,539<span>本月新增 ★</span></div><div class="total">★ 73,275<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">71</div><img class="avatar" src="https://github.com/awesome-selfhosted.png?size=160" alt="awesome-selfhosted" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/awesome-selfhosted/awesome-selfhosted" target="_blank" rel="noopener">awesome-selfhosted/awesome-selfhosted</a></h2><p class="desc">自托管软件目录（清单，许可证未核实）：能在自己服务器上跑的免费网络服务大全。</p><p class="note">相关·云服务器：Altare 服务器上想装什么先来这查现成方案；是目录不是软件，逐个核实再装。</p><div class="use"><span class="usebadge">你能用</span>收藏当服务器软件货源清单，装之前发我筛。</div></div><div class="stats"><div class="gain">+8,530<span>本月新增 ★</span></div><div class="total">★ 350,750<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">74</div><img class="avatar" src="https://github.com/azakhary.png?size=160" alt="azakhary" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/azakhary/humanoit" target="_blank" rel="noopener">azakhary/humanoit</a></h2><p class="desc">3D 角色编辑器（开源程序，MIT）：身体/面部雕刻、头发与服装设计、动画。</p><p class="note">相关·建模：数字人讲解员的造型工具候选；新项目，导出 Unity 链路未核实。</p></div><div class="stats"><div class="gain">+8,268<span>本月新增 ★</span></div><div class="total">★ 8,554<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">75</div><img class="avatar" src="https://github.com/langbot-app.png?size=160" alt="langbot-app" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/langbot-app/LangBot" target="_blank" rel="noopener">langbot-app/LangBot</a></h2><p class="desc">聊天机器人平台（云端免费档+开源自托管，Apache-2.0）：把 AI 接进微信/企微/钉钉/飞书。</p><p class="note">相关·AI应用：你已定第 5 课接入报数推告警；个人号有封号风险，交付走官方通道。</p></div><div class="stats"><div class="gain">+8,178<span>本月新增 ★</span></div><div class="total">★ 27,476<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">76</div><img class="avatar" src="https://github.com/cathrynlavery.png?size=160" alt="cathrynlavery" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/cathrynlavery/diagram-design" target="_blank" rel="noopener">cathrynlavery/diagram-design</a></h2><p class="desc">图表设计技能（装进 Codex，MIT）：编辑风图表设计，面向方案与汇报。</p><p class="note">相关·办公/UI：汇报 PPT 里的图好看一截；与 archify 同类，二选一。</p><div class="use"><span class="usebadge">你能用</span>让 Codex 用它重画一张方案图对比效果。</div></div><div class="stats"><div class="gain">+8,107<span>本月新增 ★</span></div><div class="total">★ 84,363<span>总 Star</span></div></div></article>
+<article class="card rel"><div class="rank">88</div><img class="avatar" src="https://github.com/KnifeLemon.png?size=160" alt="KnifeLemon" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener">KnifeLemon/Filee</a></h2><p class="desc">文件格式转换工具（Windows 程序，MIT）：把文件拖到光标处的格式上即转换。</p><p class="note">相关·办公：图片/文档格式互转的日常小工具；新项目，转换质量与签名未核实。</p><div class="use"><span class="usebadge">你能用</span>装上试转几个常用格式，好用再留。</div></div><div class="stats"><div class="gain">+7,181<span>本月新增 ★</span></div><div class="total">★ 40,436<span>总 Star</span></div></div></article></main>
+<main class="tabpane" id="tab-alltime"><p class="paneintro"><strong>总星 · 筛选版（2026-12-29）</strong>：历史总 Star 榜变化慢、且大半与你无关（教程、面试、语言本体等已筛掉）。从总星前 100 名池子里（GitHub 搜索 stars:&gt;50000 按星数排序，2026-12-29 核实）筛出 18 条你能用上或能提高办公/生活的，筛掉 82 条。排名数字是总榜名次。</p>
+<article class="card rel"><div class="rank">04</div><img class="avatar" src="https://github.com/public-apis.png?size=160" alt="public-apis" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis/public-apis</a></h2><p class="desc">免费 API 目录（清单，MIT）：集体维护的免费接口列表。</p><p class="note">相关·数据接入：大屏找天气/地图等免费数据源先查这里；条目有失效的，逐个验证。</p><div class="use"><span class="usebadge">你能用</span>收藏当数据源货源，接入前发我核实可用性。</div></div><div class="stats"><div class="gain">★ 506,889<span>历史总 Star</span></div><div class="total">总榜第 4 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">12</div><img class="avatar" src="https://github.com/awesome-selfhosted.png?size=160" alt="awesome-selfhosted" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/awesome-selfhosted/awesome-selfhosted" target="_blank" rel="noopener">awesome-selfhosted/awesome-selfhosted</a></h2><p class="desc">自托管软件目录（清单，许可证未核实）：自己服务器能跑的免费服务大全。</p><p class="note">相关·云服务器：Altare 部署的选品清单；逐个核实维护状态再装。</p><div class="use"><span class="usebadge">你能用</span>收藏当服务器软件货源清单。</div></div><div class="stats"><div class="gain">★ 350,955<span>历史总 Star</span></div><div class="total">总榜第 12 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">30</div><img class="avatar" src="https://github.com/n8n-io.png?size=160" alt="n8n-io" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/n8n-io/n8n" target="_blank" rel="noopener">n8n-io/n8n</a></h2><p class="desc">工作流自动化平台（自托管/云，公平代码许可非纯开源）：可视化拖拽+代码，400+ 集成，带 AI 能力。</p><p class="note">相关·云/办公：传感器数据转发、告警推送、定时报表都能搭；自托管要维护，商用条款先看清。</p></div><div class="stats"><div class="gain">★ 215,868<span>历史总 Star</span></div><div class="total">总榜第 30 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">35</div><img class="avatar" src="https://github.com/microsoft.png?size=160" alt="microsoft" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/microsoft/markitdown" target="_blank" rel="noopener">microsoft/markitdown</a></h2><p class="desc">文档转 Markdown 工具（Python 程序，MIT）：Office/PDF 等文件转成 AI 好读的文本。</p><p class="note">相关·办公：把客户资料、说明书喂给 AI 前先转一遍，省事。</p><div class="use"><span class="usebadge">你能用</span>让 Codex 帮你装好，拿一份 Word 文档试转。</div></div><div class="stats"><div class="gain">★ 205,129<span>历史总 Star</span></div><div class="total">总榜第 35 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">41</div><img class="avatar" src="https://github.com/microsoft.png?size=160" alt="microsoft" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/microsoft/vscode" target="_blank" rel="noopener">microsoft/vscode</a></h2><p class="desc">代码编辑器（桌面成品应用，MIT 源码）：看/改 HTML 与配置文件的主力工具。</p><p class="note">相关·办公：实训课看大屏代码、改参数都靠它；你大概率已在用。</p></div><div class="stats"><div class="gain">★ 194,832<span>历史总 Star</span></div><div class="total">总榜第 41 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">44</div><img class="avatar" src="https://github.com/ollama.png?size=160" alt="ollama" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/ollama/ollama" target="_blank" rel="noopener">ollama/ollama</a></h2><p class="desc">本地模型运行器（桌面程序，MIT）：一条命令在自己电脑跑 DeepSeek/Qwen 等开源模型。</p><p class="note">相关·本地模型：32GB 内存能跑中小模型练链路；大模型速度与显存是上限。</p></div><div class="stats"><div class="gain">★ 191,758<span>历史总 Star</span></div><div class="total">总榜第 44 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">54</div><img class="avatar" src="https://github.com/nextlevelbuilder.png?size=160" alt="nextlevelbuilder" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">nextlevelbuilder/ui-ux-pro-max-skill</a></h2><p class="desc">UI/UX 设计智能技能包（装进 Codex，MIT）。</p><p class="note">相关·UI设计：总星榜里少见的正对你审美痛点的项目。</p><div class="use"><span class="usebadge">你能用</span>你已有打包版，做大屏前先出设计方案。</div></div><div class="stats"><div class="gain">★ 174,858<span>历史总 Star</span></div><div class="total">总榜第 54 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">60</div><img class="avatar" src="https://github.com/langgenius.png?size=160" alt="langgenius" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/langgenius/dify" target="_blank" rel="noopener">langgenius/dify</a></h2><p class="desc">AI 应用平台（自托管，修改版 Apache-2.0）：搭 Agent 工作流、RAG 知识库。</p><p class="note">相关·AI应用：大屏 AI 问答/运维知识库的候选底座；部署维护不轻，条款有附加限制。</p></div><div class="stats"><div class="gain">★ 163,885<span>历史总 Star</span></div><div class="total">总榜第 60 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">62</div><img class="avatar" src="https://github.com/open-webui.png?size=160" alt="open-webui" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/open-webui/open-webui" target="_blank" rel="noopener">open-webui/open-webui</a></h2><p class="desc">AI 聊天界面（自托管，Open WebUI 许可证）：给本地/云端模型套一个好用网页界面。</p><p class="note">相关·云/AI：服务器上自建 AI 入口；许可证非标准开源，商用先看条款。</p></div><div class="stats"><div class="gain">★ 162,378<span>历史总 Star</span></div><div class="total">总榜第 62 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">65</div><img class="avatar" src="https://github.com/Genymobile.png?size=160" alt="Genymobile" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/Genymobile/scrcpy" target="_blank" rel="noopener">Genymobile/scrcpy</a></h2><p class="desc">安卓投屏控制工具（桌面程序，许可证未核实）：电脑上显示并控制安卓手机。</p><p class="note">相关·生活/办公：手机画面上大屏演示、录操作视频都方便。</p><div class="use"><span class="usebadge">你能用</span>装上把 Realme 投到电脑试试，演示汇报用得上。</div></div><div class="stats"><div class="gain">★ 159,489<span>历史总 Star</span></div><div class="total">总榜第 65 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">68</div><img class="avatar" src="https://github.com/Comfy-Org.png?size=160" alt="Comfy-Org" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">Comfy-Org/ComfyUI</a></h2><p class="desc">节点式 AI 绘图工作流（本地程序，许可证未核实）：生图/改图流水线可视化搭建。</p><p class="note">相关·UI素材：4060 能跑，生成大屏背景/素材图；学习曲线陡，模型文件占盘。</p></div><div class="stats"><div class="gain">★ 153,639<span>历史总 Star</span></div><div class="total">总榜第 68 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">70</div><img class="avatar" src="https://github.com/harry0703.png?size=160" alt="harry0703" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">harry0703/MoneyPrinterTurbo</a></h2><p class="desc">AI 短视频生成器（本地程序，许可证未核实）：给主题一键生成高清短视频。</p><p class="note">相关·办公：汇报/宣传短片的备选路线；与 cinetic 重叠，配音素材授权逐项核。</p></div><div class="stats"><div class="gain">★ 151,180<span>历史总 Star</span></div><div class="total">总榜第 70 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">73</div><img class="avatar" src="https://github.com/VoltAgent.png?size=160" alt="VoltAgent" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a></h2><p class="desc">设计参考库（DESIGN.md 集合，MIT）：品牌设计系统拆解。</p><p class="note">相关·UI设计：给 AI 一个现成审美锚点。</p><div class="use"><span class="usebadge">你能用</span>挑一份科技风 DESIGN.md 放进大屏项目。</div></div><div class="stats"><div class="gain">★ 147,982<span>历史总 Star</span></div><div class="total">总榜第 73 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">75</div><img class="avatar" src="https://github.com/ripienaar.png?size=160" alt="ripienaar" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/ripienaar/free-for-dev" target="_blank" rel="noopener">ripienaar/free-for-dev</a></h2><p class="desc">免费服务目录（清单，许可证未核实）：有免费档的 SaaS/PaaS/IaaS 大全。</p><p class="note">相关·云/羊毛：找免费云服务、免费额度先查这里；免费档条款常变，逐个核实。</p><div class="use"><span class="usebadge">你能用</span>收藏当羊毛货源，注册前发我核条款。</div></div><div class="stats"><div class="gain">★ 146,666<span>历史总 Star</span></div><div class="total">总榜第 75 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">80</div><img class="avatar" src="https://github.com/microsoft.png?size=160" alt="microsoft" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/microsoft/PowerToys" target="_blank" rel="noopener">microsoft/PowerToys</a></h2><p class="desc">Windows 效率工具集（桌面成品应用，MIT）：窗口管理、批量重命名、取色、快捷启动等。</p><p class="note">相关·办公/生活：微软官方出品，装上日常效率立涨。</p><div class="use"><span class="usebadge">你能用</span>直接装，先开窗口贴靠和批量重命名两个功能。</div></div><div class="stats"><div class="gain">★ 143,181<span>历史总 Star</span></div><div class="total">总榜第 80 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">85</div><img class="avatar" src="https://github.com/excalidraw.png?size=160" alt="excalidraw" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/excalidraw/excalidraw" target="_blank" rel="noopener">excalidraw/excalidraw</a></h2><p class="desc">手绘风白板（网页应用，MIT）：画架构图、流程草图，导出图片。</p><p class="note">相关·办公：跟客户聊方案时随手画图；网页版打开即用。</p><div class="use"><span class="usebadge">你能用</span>打开网页版画一张房间孪生草图试试。</div></div><div class="stats"><div class="gain">★ 138,269<span>历史总 Star</span></div><div class="total">总榜第 85 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">86</div><img class="avatar" src="https://github.com/rustdesk.png?size=160" alt="rustdesk" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/rustdesk/rustdesk" target="_blank" rel="noopener">rustdesk/rustdesk</a></h2><p class="desc">远程桌面（自托管，许可证未核实）：TeamViewer 的开源替代，可自建中继。</p><p class="note">相关·云/生活：公司家里两台电脑互控的候选；自建中继要服务器，公司机器先问许可。</p></div><div class="stats"><div class="gain">★ 138,205<span>历史总 Star</span></div><div class="total">总榜第 86 名<span>筛选前名次</span></div></div></article>
+<article class="card rel"><div class="rank">92</div><img class="avatar" src="https://github.com/shadcn-ui.png?size=160" alt="shadcn-ui" loading="lazy" onerror="this.style.display='none'"><div class="body"><h2><a href="https://github.com/shadcn-ui/ui" target="_blank" rel="noopener">shadcn-ui/ui</a></h2><p class="desc">UI 组件库（React 代码，MIT）：复制粘贴式组件，自己组装界面。</p><p class="note">相关·UI：网页大屏组件的素材源；要 React 基础，现阶段借样式思路为主。</p></div><div class="stats"><div class="gain">★ 131,877<span>历史总 Star</span></div><div class="total">总榜第 92 名<span>筛选前名次</span></div></div></article></main>
+<footer>总 Star 为 2026-12-28 快照值，本周新增为 2026-12-29 周榜口径，两者时点略有差异。排名为 GitHub Trending 原序（不严格按涨星排序）。头像来自 github.com/&lt;作者&gt;.png，加载失败自动隐藏不破版。本页为单文件，除 GitHub 头像外无外网依赖。</footer>
+<main class="tabpane" id="tab-favs"><p class="paneintro">你点过「☆ 收藏」的项目会汇总到这里，保存在这台电脑的浏览器里，刷新和每周更新榜单都不会丢。换电脑或清浏览器数据会清掉，所以重要收藏记得点下面按钮复制一份发给王工存档。</p><div class="favbar"><button id="copyfavs">复制收藏清单</button></div><div id="favlist" style="display:grid;gap:16px"></div></main>
+<script>document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabbtn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('active',p.id==='tab-'+b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})})
+const FKEY='gh-favs-v1';
+const loadFavs=()=>{try{return JSON.parse(localStorage.getItem(FKEY))||{}}catch(e){return{}}};
+const saveFavs=f=>localStorage.setItem(FKEY,JSON.stringify(f));
+function cardInfo(card){const a=card.querySelector('h2 a');if(!a)return null;const desc=card.querySelector('.desc');return{url:a.href,name:a.textContent.trim(),desc:desc?desc.textContent.trim():'',ts:Date.now()}}
+function renderFavs(){const f=loadFavs();const list=Object.values(f).sort((x,y)=>y.ts-x.ts);document.getElementById('favcount').textContent=list.length;const box=document.getElementById('favlist');box.innerHTML=list.length?list.map(i=>`<article class="card rel"><div class="body"><h2><a href="${i.url}" target="_blank" rel="noopener">${i.name}</a></h2><p class="desc">${i.desc}</p></div><button class="favbtn on" data-unfav="${i.url}">★ 已收藏</button></article>`).join(''):'<p class="favempty">还没收藏。在任意榜单卡片右上角点「☆ 收藏」，感兴趣的项目就会出现在这里。</p>';box.querySelectorAll('[data-unfav]').forEach(b=>b.onclick=()=>{const f=loadFavs();delete f[b.dataset.unfav];saveFavs(f);syncBtns();renderFavs()})}
+function syncBtns(){const f=loadFavs();document.querySelectorAll('.card[data-favurl] .favbtn').forEach(b=>{const on=!!f[b.closest('.card').dataset.favurl];b.classList.toggle('on',on);b.textContent=on?'★ 已收藏':'☆ 收藏'})}
+document.querySelectorAll('#tab-weekly .card,#tab-monthly .card,#tab-alltime .card').forEach(card=>{const info=cardInfo(card);if(!info)return;card.dataset.favurl=info.url;const b=document.createElement('button');b.className='favbtn';b.textContent='☆ 收藏';b.onclick=()=>{const f=loadFavs();if(f[info.url])delete f[info.url];else f[info.url]=info;saveFavs(f);syncBtns();renderFavs()};card.appendChild(b)});
+document.getElementById('copyfavs').onclick=async e=>{const f=Object.values(loadFavs());const txt=f.length?f.map(i=>i.name+' '+i.url).join('\n'):'（暂无收藏）';try{await navigator.clipboard.writeText(txt);e.target.textContent='已复制 ✓'}catch(err){prompt('复制下面的收藏清单：',txt)}setTimeout(()=>e.target.textContent='复制收藏清单',2000)};
+syncBtns();renderFavs();
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 50% -10%,#12325e 0%,#0a1428 45%,#04070d 100%) fixed!important}
+.card,.tabbtn,.favbtn{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s,background .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 44px rgba(14,165,233,.28);border-color:#38bdf8!important}
+.tabbtn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(14,165,233,.35)}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .7s cubic-bezier(.2,.8,.2,1) both}
+#updBadge{position:fixed;right:18px;bottom:18px;z-index:99;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 10px 30px rgba(56,189,248,.45)}
+</style>
+<div id="updBadge">✨ 页面已更新 · 丝滑大气版 · 2026-12-29 10:37</div>
+<script>
+document.querySelectorAll('.card').forEach((c,i)=>{c.classList.add('rise');c.style.animationDelay=Math.min(i%20,19)*60+'ms'});
+</script>
+</body></html>
